@@ -1,0 +1,14 @@
+# Copyrighted game files - never commit
+game_files/
+/game/
+*.exe
+*.orig
+# build output
+bin/
+obj/
+*.user
+.vs/
+.idea/
+# local config / logs
+*.log
+dist/

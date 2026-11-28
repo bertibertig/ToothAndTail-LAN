@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- LAN-Mod fuer Tooth and Tail. Wird gegen die (nicht eingecheckten) Spieldateien gebaut. -->
+  <PropertyGroup>
+    <TargetFramework>net46</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>TTLan</AssemblyName>
+    <RootNamespace>TTLan</RootNamespace>
+    <Version>0.1.0</Version>
+    <GameDir Condition="'$(GameDir)' == ''">$(MSBuildThisFileDirectory)..\..\game_files</GameDir>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Original-EXE (ToothAndTail.exe.orig falls schon gepatcht wurde) -->
+    <Reference Include="ToothAndTail" Condition="Exists('$(GameDir)\ToothAndTail.exe.orig')">
+      <HintPath>$(GameDir)\ToothAndTail.exe.orig</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ToothAndTail" Condition="!Exists('$(GameDir)\ToothAndTail.exe.orig')">
+      <HintPath>$(GameDir)\ToothAndTail.exe</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MonoGame.Framework">
+      <HintPath>$(GameDir)\MonoGame.Framework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GalaxyCSharp">
+      <HintPath>$(GameDir)\GalaxyCSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
